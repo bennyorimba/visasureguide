@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VisaSureGuide | Canada Visa Planning & Solutions</title>
+  <meta name="description" content="VisaSureGuide provides Canada visa planning, document gathering, rules guidance, officer's eyeview, and expert advice for Nigerian applicants.">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth-compat.js"></script>
+  <script>
+  // Your Firebase configuration
+  const firebaseConfig = {
+    apiKey: "AIzaSyAHo8kvfuBjtofIxV9qg_xOIl2qyLxMzVc",
+    authDomain: "visasureguide.firebaseapp.com",
+    projectId: "visasureguide",
+    storageBucket: "visasureguide.firebasestorage.app",
+    messagingSenderId: "431067179906",
+    appId: "1:431067179906:web:fc97ac4e121313a49abd9b"
+  };
+  
+  // Initialize Firebase
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.firestore();
+  const auth = firebase.auth();
+</script>
+</head>
+<body>
+
+<!-- Flag Bar at Very Top -->
+<div class="header-flags">
+  <div class="left-flags">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/7/79/Flag_of_Nigeria.svg" alt="Nigerian Flag" class="flag-small" title="Nigeria">
+    <span class="country-label">🇳🇬 Nigeria</span>
+  </div>
+  <div class="right-flags">
+    <span class="country-label">Canada 🇨🇦</span>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/d/d9/Flag_of_Canada_%28Pantone%29.svg" alt="Canadian Flag" class="flag-small" title="Canada">
+  </div>
+</div>
+
+<!-- Main Header -->
+<header class="main-header">
+  <div class="container header-flex">
+    <div class="logo">Visa<span>SureGuide</span></div>
+    <button class="mobile-menu-btn" id="menuBtn">☰</button>
+    <nav id="mainNav">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="approach.html">Approach</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html">Contact</a>
+      <a href="admin.html">Admin</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1>Improve Your Canada Visa Approval Chances</h1>
+        <p style="font-size: 1.2rem; margin-bottom: 24px;">Visa planning · Document gathering · Rules guidance · Officer's eyeview · Expert solutions</p>
+        <a href="contact.html" class="btn">Get Your Free Consultation</a>
+      </div>
+      <div class="hero-flags">
+        <div class="bridge-flags">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/7/79/Flag_of_Nigeria.svg" alt="Nigeria" class="bridge-flag">
+          <span style="font-size: 2rem;">✈️ → 🍁</span>
+          <img src="https://upload.wikimedia.org/wikipedia/commons/d/d9/Flag_of_Canada_%28Pantone%29.svg" alt="Canada" class="bridge-flag">
+        </div>
+        <p style="margin-top: 16px; font-weight: 600;">Your Bridge from Nigeria to Canada</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- What You Get Section -->
+  <section class="section-dark">
+    <div class="container">
+      <h2>What You Get With VisaSureGuide</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div style="font-size: 2.5rem;">📋</div>
+          <h3>Clear, Structured Visa Documents</h3>
+          <p>We help you gather and organize every required document exactly as Canadian visa officers expect.</p>
+        </div>
+        <div class="feature-card">
+          <div style="font-size: 2.5rem;">🔍</div>
+          <h3>Officer's Eyeview Review</h3>
+          <p>We review your application like a visa officer — spotting risks, gaps, and red flags before you submit.</p>
+        </div>
+        <div class="feature-card">
+          <div style="font-size: 2.5rem;">🎯</div>
+          <h3>Guidance Based on Real IRCC Standards</h3>
+          <p>Our advice follows actual Canada visa rules, policies, and officer discretion patterns.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Preview -->
+  <section class="section-light">
+    <div class="container">
+      <h2>Our Canada Visa Services</h2>
+      <div class="service-grid">
+        <div class="service-card">
+          <div class="service-icon">📝</div>
+          <h3>Visa Planning & Roadmap</h3>
+          <p>Step-by-step plan tailored to your profile — study permit, work visa, visitor visa, or PR.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">📂</div>
+          <h3>Document Gathering Support</h3>
+          <p>Exactly which documents to collect and how officers evaluate each piece.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">👁️</div>
+          <h3>Officer's Eyeview Review</h3>
+          <p>We simulate a visa officer's perspective — analyzing your entire file for hidden risks.</p>
+        </div>
+      </div>
+      <div style="text-align: center; margin-top: 40px;">
+        <a href="services.html" class="btn btn-outline">View All Services →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog Preview -->
+  <section class="section-dark">
+    <div class="container">
+      <h2>Latest from Our Blog</h2>
+      <div id="blogPreview" class="blog-grid">
+        <p style="text-align: center;">Loading posts...</p>
+      </div>
+      <div style="text-align: center; margin-top: 40px;">
+        <a href="blog.html" class="btn btn-outline">Read All Posts →</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p>&copy; 2026 VisaSureGuide. Canada Visa Planning & Solutions. All rights reserved.</p>
+    <p style="margin-top: 10px;">🇳🇬 Nigeria to Canada 🇨🇦 | Your Trusted Visa Guide</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+  // Load blog preview on homepage
+  if (typeof loadBlogPreview === 'function') {
+    loadBlogPreview();
+  }
+</script>
+</body>
+</html>

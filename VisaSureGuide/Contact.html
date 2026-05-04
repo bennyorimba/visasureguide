@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | VisaSureGuide</title>
+  <meta name="description" content="Get in touch with VisaSureGuide for Canada visa planning, document review, and expert advice.">
+  <link rel="stylesheet" href="css/style.css">
+  
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore-compat.js"></script>
+  
+  <script>
+    // Your Firebase configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyAHo8kvfuBjtofIxV9qg_xOIl2qyLxMzVc",
+      authDomain: "visasureguide.firebaseapp.com",
+      projectId: "visasureguide",
+      storageBucket: "visasureguide.firebasestorage.app",
+      messagingSenderId: "431067179906",
+      appId: "1:431067179906:web:fc97ac4e121313a49abd9b"
+    };
+    
+    // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+  </script>
+</head>
+<body>
+
+<!-- Flag Bar -->
+<div class="header-flags">
+  <div class="left-flags">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/7/79/Flag_of_Nigeria.svg" alt="Nigerian Flag" class="flag-small">
+    <span class="country-label">🇳🇬 Nigeria</span>
+  </div>
+  <div class="right-flags">
+    <span class="country-label">Canada 🇨🇦</span>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/d/d9/Flag_of_Canada_%28Pantone%29.svg" alt="Canadian Flag" class="flag-small">
+  </div>
+</div>
+
+<header class="main-header">
+  <div class="container header-flex">
+    <div class="logo">Visa<span>SureGuide</span></div>
+    <button class="mobile-menu-btn" id="menuBtn">☰</button>
+    <nav id="mainNav">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="approach.html">Approach</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html">Contact</a>
+      <a href="admin.html">Admin</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="section-light">
+    <div class="container">
+      <h1>Get in Touch</h1>
+      <p style="text-align: center; margin-bottom: 40px;">Ready to strengthen your Canada visa application? Let's talk.</p>
+      
+      <form id="contactForm">
+        <input type="text" id="contactName" placeholder="Full Name" required>
+        <input type="email" id="contactEmail" placeholder="Email Address" required>
+        <input type="tel" id="contactPhone" placeholder="WhatsApp / Phone">
+        <select id="contactService" required>
+          <option value="">Select a service</option>
+          <option>Visa Planning & Roadmap</option>
+          <option>Document Gathering Support</option>
+          <option>Officer's Eyeview Review</option>
+          <option>Letter of Explanation (LOE)</option>
+          <option>Financial Explanation Letter</option>
+          <option>Refusal Analysis</option>
+          <option>Full Application Review</option>
+        </select>
+        <textarea id="contactMessage" rows="4" placeholder="Tell us about your Canada visa goal (study/work/visitor/PR) and any specific concerns..." required></textarea>
+        <button type="submit" class="btn" style="width: 100%;">Send Message</button>
+      </form>
+      
+      <div style="text-align: center; margin-top: 40px;">
+        <p>📧 <strong>hello@visasureguide.com</strong></p>
+        <p>📞 <strong>+1 (XXX) XXX-XXXX</strong> (WhatsApp available)</p>
+        <p>⏰ Monday - Friday: 9 AM - 6 PM (EST)</p>
+        <p style="margin-top: 30px; font-size: 0.85rem; color: #777;">*VisaSureGuide is not a law firm. We provide documentation guidance, planning, and review services. Visa approval is at IRCC's sole discretion.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p>&copy; 2026 VisaSureGuide. Canada Visa Planning & Solutions. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+  // Handle contact form submission
+  const contactForm = document.getElementById('contactForm');
+  if (contactForm) {
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const name = document.getElementById('contactName').value;
+      const email = document.getElementById('contactEmail').value;
+      const phone = document.getElementById('contactPhone').value;
+      const service = document.getElementById('contactService').value;
+      const message = document.getElementById('contactMessage').value;
+      
+      try {
+        await db.collection('contacts').add({
+          name: name,
+          email: email,
+          phone: phone,
+          service: service,
+          message: message,
+          timestamp: new Date().toISOString(),
+          read: false
+        });
+        alert('Thank you! We will respond within 24 hours.');
+        contactForm.reset();
+      } catch (error) {
+        console.error('Error:', error);
+        alert('Error sending message. Please email us directly: hello@visasureguide.com');
+      }
+    });
+  }
+</script>
+</body>
+</html>
